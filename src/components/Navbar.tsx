@@ -90,7 +90,7 @@ export default function Navbar({ onOpenForm }: { onOpenForm: () => void }) {
             onClick={() => onOpenForm()}
             className="bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors"
           >
-            Оставить заявку
+            Связаться
           </button>
         </div>
 
@@ -150,7 +150,7 @@ export default function Navbar({ onOpenForm }: { onOpenForm: () => void }) {
             }}
             className="bg-accent text-white px-5 py-3 rounded-xl font-semibold"
           >
-            Оставить заявку
+            Связаться
           </button>
         </div>
       </div>

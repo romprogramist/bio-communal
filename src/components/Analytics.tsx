@@ -1,11 +1,24 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Script from "next/script";
+import { COOKIE_CONSENT_EVENT, getCookieConsent } from "@/lib/cookie-consent";
 
-const METRIKA_ID = 108340938;
+const METRIKA_ID = 108379550;
 
 export default function Analytics() {
   const tawkId = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID;
+  const [allowed, setAllowed] = useState(false);
+
+  // Счётчики и сторонние скрипты грузим только после согласия посетителя
+  useEffect(() => {
+    const sync = () => setAllowed(getCookieConsent() === "accepted");
+    sync();
+    window.addEventListener(COOKIE_CONSENT_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
+  }, []);
+
+  if (!allowed) return null;
 
   return (
     <>
@@ -29,11 +42,6 @@ export default function Analytics() {
           (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}","ym");
           ym(${METRIKA_ID},"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});`}
       </Script>
-      <noscript>
-        <div>
-          <img src={`https://mc.yandex.ru/watch/${METRIKA_ID}`} style={{ position: "absolute", left: "-9999px" }} alt="" />
-        </div>
-      </noscript>
     </>
   );
 }
@@ -72,4 +80,10 @@ export function sendMetrikaGoal(serviceId?: string, source?: "header" | "contact
   } else if (source === "contacts") {
     window.ym(METRIKA_ID, "reachGoal", "application_contacts");
   }
+}
+
+/** Цель по каналу связи: contact_call / contact_whatsapp / contact_telegram / contact_max */
+export function sendContactGoal(channel: string) {
+  if (typeof window === "undefined" || typeof window.ym !== "function") return;
+  window.ym(METRIKA_ID, "reachGoal", `contact_${channel}`);
 }

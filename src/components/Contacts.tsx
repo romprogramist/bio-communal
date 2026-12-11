@@ -1,12 +1,10 @@
 "use client";
 
 import ScrollReveal from "./ScrollReveal";
-import ApplicationForm from "./ApplicationForm";
+import ContactOptions from "./ContactOptions";
 import { company } from "@/data/company";
-import { useShell } from "./ClientShell";
 
 export default function Contacts() {
-  const { handleSuccess, handleError } = useShell();
   return (
     <section id="contacts" className="py-20 sm:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -97,11 +95,11 @@ export default function Contacts() {
             </address>
           </ScrollReveal>
 
-          {/* Form */}
+          {/* Call / messengers */}
           <ScrollReveal delay={0.1}>
             <div className="bg-background rounded-card p-6 sm:p-8 shadow-card">
-              <h3 className="font-heading text-xl font-bold mb-6">Оставить заявку</h3>
-              <ApplicationForm onSuccess={handleSuccess} onError={handleError} source="contacts" />
+              <h3 className="font-heading text-xl font-bold mb-6">Свяжитесь с нами</h3>
+              <ContactOptions source="contacts" />
             </div>
           </ScrollReveal>
         </div>

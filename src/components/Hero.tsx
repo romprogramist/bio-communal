@@ -32,7 +32,7 @@ export default function Hero() {
             onClick={() => openForm()}
             className="bg-accent hover:bg-accent-hover text-white px-8 py-4 rounded-xl text-lg font-semibold transition-colors shadow-lg"
           >
-            Оставить заявку
+            Связаться
           </button>
           {/* KP button hidden until client provides PDF — set showKP=true in data/company.ts */}
           {company.showKP && (

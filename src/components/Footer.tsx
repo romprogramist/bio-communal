@@ -5,7 +5,7 @@ const footerLinks = [
   { href: "#services", label: "Услуги" },
   { href: "#pricing", label: "Цены" },
   { href: "#contacts", label: "Контакты" },
-  { href: "/privacy", label: "Политика конфиденциальности" },
+  { href: "/privacy", label: "Политика обработки персональных данных" },
 ];
 
 export default function Footer() {
