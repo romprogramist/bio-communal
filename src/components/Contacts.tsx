@@ -104,18 +104,49 @@ export default function Contacts() {
           </ScrollReveal>
         </div>
 
-        {/* Yandex Map - lazy loaded */}
+        {/* Статичная карта: без iframe Яндекса и его рекламы */}
         <ScrollReveal>
-          <div className="mt-12 rounded-card overflow-hidden">
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?ll=39.744397%2C43.621076&z=17&pt=39.744397%2C43.621076%2Cpm2rdm&text=%D0%91%D0%B8%D0%BE%20%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B0%D0%BB%D1%8C%20%D0%A1%D0%BE%D1%87%D0%B8%20%D0%9F%D0%BB%D0%B0%D1%81%D1%82%D1%83%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20100%D0%92"
-              width="100%"
-              height="400"
-              className="border-0"
-              allowFullScreen
-              loading="lazy"
-              title="Карта офиса Био Коммуналь"
-            />
+          <div className="mt-12 relative rounded-card overflow-hidden h-[320px] sm:h-[400px]">
+            <a
+              href="https://yandex.ru/maps/?pt=39.744397,43.621076&z=17&l=map"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Открыть офис Био Коммуналь в Яндекс Картах"
+              className="block w-full h-full"
+            >
+              <img
+                src="/images/map-office.webp"
+                alt={`Карта: офис Био Коммуналь, ${company.address}`}
+                width={1600}
+                height={500}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+              {/* Метка в центре карты */}
+              <svg
+                className="absolute left-1/2 top-1/2 w-10 h-10 -translate-x-1/2 -translate-y-full text-red-600 drop-shadow-lg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" />
+              </svg>
+              <span className="absolute left-3 top-3 sm:left-4 sm:top-4 bg-white rounded-xl shadow-card px-4 py-3 max-w-[80%]">
+                <span className="block font-heading font-bold text-text-primary">{company.shortName}</span>
+                <span className="block text-sm text-text-secondary">{company.address}</span>
+              </span>
+              <span className="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-card transition-colors">
+                Открыть в Яндекс Картах
+              </span>
+            </a>
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute right-0 bottom-0 bg-white/80 text-[11px] text-text-primary px-2 py-0.5"
+            >
+              © OpenStreetMap
+            </a>
           </div>
         </ScrollReveal>
       </div>
